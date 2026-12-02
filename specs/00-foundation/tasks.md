@@ -5,7 +5,7 @@
 ## Condiciones de ejecución
 
 - Seguir el orden de dependencias, trabajar de forma incremental y validar cada cambio pertinente. Los puntos de aprobación no se resuelven por inferencia: solicitar las decisiones que falten antes de implementar los elementos bloqueados.
-- Respetar `AGENTS.md`, `CONTEXT.md`, `spec.md` y `plan.md`; consultar la documentación instalada de Next.js antes de escribir código.
+- Respetar `AGENTS.md`, `context.md`, `spec.md` y `plan.md`; consultar la documentación instalada de Next.js antes de escribir código.
 - No añadir dependencias sin aprobación ni implementar backend, pagos, reservas reales o interacciones inferidas solo de las capturas. No crear pruebas nuevas salvo solicitud explícita; ejecutar las pruebas pertinentes disponibles y comunicar su ausencia.
 - Las tareas describen la futura implementación y no autorizan crear commits o ejecutar cambios fuera de foundation.
 
@@ -25,7 +25,7 @@
 - **Archivos afectados:** ninguno previsto; consulta de `AGENTS.md`, `package.json`, `tsconfig.json` y la documentación pertinente en `node_modules/next/dist/docs/`.
 - **Trabajo:** verificar alias, herramientas disponibles, límites servidor/cliente y convención vigente de parámetros dinámicos para la futura ruta de detalle.
 - **Aceptación:** la ejecución posterior usa las convenciones de la versión instalada y conserva el alias `@/*`; cualquier incompatibilidad se documenta sin crear rutas de funcionalidad en esta fase.
-- **Evidencia:** alias confirmado en `tsconfig.json`; documentación instalada consultada sobre componentes de servidor, `Link`, imágenes y rutas dinámicas. Los ejemplos de Next.js 16 emplean `params: Promise<...>`, a diferencia de la propuesta previa de `CONTEXT.md`.
+- **Evidencia:** alias confirmado en `tsconfig.json`; documentación instalada consultada sobre componentes de servidor, `Link`, imágenes y rutas dinámicas. Los ejemplos de Next.js 16 emplean `params: Promise<...>`, a diferencia de la propuesta previa de `context.md`.
 
 ### F03. Definir los modelos compartidos
 
@@ -70,11 +70,11 @@
 
 ### F08. Evaluar la presentación compartida de carga
 
-- [ ] **Dependencias:** F01 para aprobar o descartar la propuesta; F06 si se implementa.
+- [x] **Dependencias:** F01 para aprobar o descartar la propuesta; F06 si se implementa.
 - **Archivos afectados:** `components/ui/LoadingState.tsx` solo si se aprueba y existe un contrato compartido.
 - **Trabajo:** decidir si Home y Detalle necesitan realmente una presentación común; si se aprueba, implementar la pieza visual sin adelantar los efectos de carga de las vistas.
 - **Aceptación:** existe una decisión registrada; si se implementa, la pieza es reutilizable y no fija duración ni lógica no aprobadas; si se descarta, no se crea el archivo.
-- **Estado:** pendiente de evaluar en Home y Detalle; no se aprobó ni se creó un componente común de carga. La decisión se pospone hasta que ambas funcionalidades definan sus necesidades; no bloquea la fase Specify de Home.
+- **Evidencia:** `LoadingState` fue aprobado y se reutiliza en Home y Detalle. Sus respuestas iniciales incluyen el indicador de carga; el componente no administra temporizadores ni datos.
 
 ### F09. Comprobar integridad de modelos y datos
 
@@ -94,6 +94,7 @@
 - **Evidencia:** `npm run lint`, `npx tsc --noEmit` y `npm run build` terminaron correctamente. La compilación solo incluye la ruta existente `/` y `/_not-found`.
 - **Nueva validación (2026-12-02):** los tres comandos volvieron a finalizar sin errores; la compilación sigue incluyendo solo `/` y `/_not-found`.
 - **Cierre técnico (2026-12-02):** `npm run lint`, `npx tsc --noEmit` y `npm run build` vuelven a finalizar correctamente tras la revisión de las tareas pendientes. El script de renderizado aislado mostró un aviso no bloqueante de Node sobre el tipo de módulo.
+- **Integración:** ESLint y TypeScript pasan; la compilación final genera Home, Catálogo y 20 rutas de Detalle. Para devolver HTTP 404 real en producción se desactivó Cache Components y se limitaron los parámetros a los IDs generados.
 
 ### F11. Validar responsive y funcionalidad disponible
 
@@ -101,16 +102,17 @@
 - **Archivos afectados:** componentes y estilos de foundation afectados, solo si necesitan corrección.
 - **Trabajo:** comprobar en navegador las piezas realmente disponibles a 375 px y 768 px, sin crear vistas de producto fuera de alcance; ejecutar las pruebas funcionales pertinentes existentes y revisar carga de imágenes y navegación aprobada, si están disponibles.
 - **Aceptación:** no hay solapamientos ni desbordamiento horizontal involuntario de página en las piezas comprobadas; se registran resultados, pruebas no disponibles y cualquier verificación bloqueada. Las vistas e interacciones futuras no se dan por validadas.
-- **Estado:** pendiente: la tarjeta no está integrada en una vista y no se crean rutas temporales fuera del alcance. No se identificaron pruebas funcionales configuradas en los scripts del proyecto.
-- **Traslado a las vistas:** en Home, comprobar la tarjeta integrada, imágenes, legibilidad y ausencia de solapamiento o desbordamiento involuntario a 375 px y 768 px; en Catálogo, repetir la comprobación de la tarjeta reutilizada; en Detalle, comprobar que el enlace de cada tarjeta abre el alojamiento correspondiente. La navegación real no puede verificarse mientras esa ruta no exista.
+- **Estado:** la tarjeta está integrada en Home y Catálogo; no se han creado rutas temporales. La comprobación visual en navegador sigue pendiente y no se identificaron pruebas funcionales configuradas en los scripts del proyecto.
+- **Traslado a las vistas:** en Home, comprobar tarjeta, imágenes, legibilidad y ausencia de solapamiento o desbordamiento involuntario a 375 px y 768 px; en Catálogo, repetir la comprobación de la tarjeta reutilizada; en Detalle, comprobar la navegación interactiva desde cada tarjeta.
+- **Integración parcial:** Catálogo renderiza 20 tarjetas y sus 20 destinos de Detalle responden HTTP 200; un ID inexistente devuelve HTTP 404 en producción. La inspección visual y la navegación interactiva siguen pendientes por falta de navegador automatizable instalado.
 
 ### F12. Cerrar y transferir la base
 
 - [ ] **Dependencias:** F08, F09, F10 y F11.
-- **Archivos afectados:** especificaciones de foundation únicamente si hay decisiones o resultados aprobados que registrar; no alterar `CONTEXT.md` sin necesidad.
+- **Archivos afectados:** especificaciones de foundation únicamente si hay decisiones o resultados aprobados que registrar; no alterar `context.md` sin necesidad.
 - **Trabajo:** revisar alcance, reutilización prevista, ausencia de dependencias no autorizadas y decisiones pendientes; informar archivos modificados, resultados y condiciones para Home, Catálogo y Detalle.
 - **Aceptación:** el informe distingue tareas completadas, descartadas y bloqueadas; no declara implementadas las vistas ni realizadas validaciones que no se ejecutaron.
-- **Estado:** pendiente del cierre de F08 y F11 en las funcionalidades correspondientes. Los resultados técnicos y las comprobaciones trasladadas quedan registrados arriba. Puede iniciarse la fase Specify de `01-home`; sus archivos `spec.md`, `plan.md` y `tasks.md` están vacíos, por lo que su implementación aún requiere completar las fases SDD previas.
+- **Estado:** F08 está resuelta; F11 y el cierre final permanecen pendientes de las comprobaciones visuales y de interacción en navegador. Las tres vistas y sus documentos SDD están implementados.
 
 ## Trazabilidad
 

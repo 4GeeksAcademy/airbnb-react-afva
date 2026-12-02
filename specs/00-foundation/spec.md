@@ -4,7 +4,7 @@
 
 **Decisiones aprobadas:** modelos TypeScript compartidos sin duplicidades; conjunto centralizado de 20 alojamientos ficticios; imágenes placeholder locales en `public/images/`; precio por noche `pricePerNight` en EUR (€); valoración obligatoria; mínimo de un huésped y máximo según capacidad; fondo blanco, acentos coral, tipografía limpia y tarjetas redondeadas inspirados en las capturas; diseño mobile-first desde 375 px y escritorio desde 768 px con Tailwind CSS. Sin dependencias adicionales ni funcionalidades fuera de alcance.
 
-**Fuentes:** `CONTEXT.md`, `AGENTS.md` y las capturas `airbnb_home.jpg`, `airbnb_catalogo.jpg` y `airbnb_habitaciones.jpg` de `docs/references/airbnb/`. Los requisitos funcionales y restricciones académicas de `CONTEXT.md` prevalecen sobre los elementos adicionales observados en las capturas. Las propuestas de componentes y tipos del contexto no son requisitos aprobados por sí mismas.
+**Fuentes:** `context.md`, `AGENTS.md` y las capturas `airbnb_home.jpg`, `airbnb_catalogo.jpg` y `airbnb_habitaciones.jpg` de `docs/references/airbnb/`. Los requisitos funcionales y restricciones académicas de `context.md` prevalecen sobre los elementos adicionales observados en las capturas. Las propuestas de componentes y tipos del contexto no son requisitos aprobados por sí mismas.
 
 ## 1. Objetivo
 
@@ -15,7 +15,7 @@ Definir una base de frontend y datos simulados coherente y reutilizable para Hom
 **Requisitos existentes:**
 
 - Organizar rutas, componentes reutilizables, tipos y datos por separado, con Next.js 16, App Router, TypeScript y Tailwind CSS.
-- Preparar modelos y datos simulados que permitan desarrollar las tres vistas descritas en `CONTEXT.md` sin backend.
+- Preparar modelos y datos simulados que permitan desarrollar las tres vistas descritas en `context.md` sin backend.
 - Compartir la representación de alojamientos y sus tarjetas entre Home y Catálogo; mantener una identidad visual y una adaptación responsive coherentes.
 - Mantener la navegación interna mediante `Link` y la validación con ESLint, TypeScript y pruebas funcionales pertinentes cuando estén disponibles.
 
@@ -48,7 +48,7 @@ Definir una base de frontend y datos simulados coherente y reutilizable para Hom
 | Servicio | Identificador y etiqueta. | Lista de servicios en Detalle. |
 | Alojamiento | Identificador estable, título, ubicación, categorías, `pricePerNight` numérico en EUR, valoración obligatoria, imágenes, descripción, anfitrión, servicios y capacidad de huéspedes. | Búsqueda, filtrado, ordenación, tarjeta y detalle. |
 
-El mismo modelo es la fuente de tarjeta y detalle. El mínimo del selector es 1 y el máximo es la capacidad de cada alojamiento. Los contratos anteriores de `CONTEXT.md` que usan precio total o valoración opcional se sustituyen para foundation por estas decisiones aprobadas; no se duplican datos.
+El mismo modelo es la fuente de tarjeta y detalle. El mínimo del selector es 1 y el máximo es la capacidad de cada alojamiento. Los contratos anteriores de `context.md` que usan precio total o valoración opcional se sustituyen para foundation por estas decisiones aprobadas; no se duplican datos.
 
 ## 5. Datos simulados para las tres vistas
 
@@ -81,13 +81,13 @@ La tarjeta compartida se implementa en foundation. Una presentación compartida 
 - `useState` y `useEffect` donde corresponda, sin introducir estado o efectos innecesarios. Server Components por defecto; Client Components para interactividad, estado o efectos.
 - Mantener las rutas, componentes, tipos y datos separados. No incorporar dependencias adicionales sin justificar su necesidad y obtener aprobación.
 - Validar con ESLint, `npx tsc --noEmit` y pruebas funcionales pertinentes disponibles; informar las validaciones no disponibles. No efectuar commits ni push sin autorización.
-- Consultar `CONTEXT.md` y las especificaciones de la funcionalidad antes de modificar el proyecto; seguir Specify → Plan → Tasks → Implement → Validate.
+- Consultar `context.md` y las especificaciones de la funcionalidad antes de modificar el proyecto; seguir Specify → Plan → Tasks → Implement → Validate.
 
 ## 9. Criterios de aceptación verificables
 
 **Para aprobar este documento en Specify:**
 
-1. Este documento identifica alcance, exclusiones, organización, modelos, datos, diseño, reutilización, restricciones y decisiones pendientes sin sustituir el contenido de `CONTEXT.md`.
+1. Este documento identifica alcance, exclusiones, organización, modelos, datos, diseño, reutilización, restricciones y decisiones pendientes sin sustituir el contenido de `context.md`.
 2. Los requisitos académicos están diferenciados de observaciones visuales y propuestas pendientes; no se exige una funcionalidad adicional solo porque aparece en una captura.
 3. Las fases `plan.md` y `tasks.md` no se completan y no se modifica código de aplicación, ni se instalan dependencias o crean commits en esta fase.
 
@@ -113,8 +113,8 @@ Los criterios de interacción propios de Home, Catálogo y Detalle se verificar�
 
 - El contexto académico exige contador, ordenación y espacio de mapa en Catálogo, aunque no se aprecian en su captura; prevalecen los requisitos académicos.
 - Detalle requiere información del anfitrión, pero la referencia es de un hotel y no presenta claramente un módulo de anfitrión; no se puede deducir su diseño.
-- `CONTEXT.md` propone `RoomPage` con `params: { id: string }`, pero la firma real debe contrastarse con la documentación de la versión instalada de Next.js 16 antes de implementarla; no asumir que la propuesta sea válida.
-- El contexto cita `context.md`, pero el archivo existente se llama `CONTEXT.md`. Consultar este último mientras conserve ese nombre.
+- `context.md` propone `RoomPage` con `params: { id: string }`, pero la firma real debe contrastarse con la documentación de la versión instalada de Next.js 16 antes de implementarla; no asumir que la propuesta sea válida.
+- El documento de contexto se mantiene en la raíz como `context.md`.
 
 ### Pendientes de aprobación
 

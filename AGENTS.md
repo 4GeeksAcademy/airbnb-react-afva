@@ -11,8 +11,8 @@ El comando `next dev` escribe y vuelve a añadir este bloque. Puedes comprobarlo
 ## Instrucciones de desarrollo
 
 - Sigue el flujo SDD por funcionalidad: Specify → Plan → Tasks → Implement → Validate. Completa cada fase de forma incremental y respeta las fases solicitadas por el usuario.
-- Antes de realizar cambios, consulta `CONTEXT.md` y las especificaciones disponibles de la funcionalidad correspondiente en `specs/`; ten en cuenta el estado y la aprobación de cada fase.
-- Antes de implementar funcionalidades, consulta el documento de especificaciones de la raíz: `context.md`. En este repositorio el archivo existente se llama `CONTEXT.md`; consúltalo mientras conserve ese nombre. No copies sus requisitos funcionales aquí.
+- Antes de realizar cambios, consulta `context.md` y las especificaciones disponibles de la funcionalidad correspondiente en `specs/`; ten en cuenta el estado y la aprobación de cada fase.
+- Antes de implementar funcionalidades, consulta `context.md` en la raíz. No copies sus requisitos funcionales aquí.
 - Respeta las especificaciones funcionales y visuales aprobadas. Si falta una definición necesaria, solicita aclaración antes de inventar requisitos.
 - Trabaja de forma incremental: implementa y valida una funcionalidad cada vez.
 - Mantén separadas las rutas (`/app`), los componentes reutilizables (`/components`), los tipos (`/types`) y los datos (`/data`, cuando corresponda).
